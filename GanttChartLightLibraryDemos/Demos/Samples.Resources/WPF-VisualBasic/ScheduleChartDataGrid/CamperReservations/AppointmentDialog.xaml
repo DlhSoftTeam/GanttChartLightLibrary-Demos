@@ -1,0 +1,25 @@
+﻿<Window x:Class="AppointmentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:local="clr-namespace:Demos.WPF.VisualBasic.ScheduleChartDataGrid.CamperReservations"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Appointment" Width="560" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" FontFamily="Segoe UI" FontSize="13" Foreground="#53647A" Background="#F4F7FB" >
+    <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="AppResources.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock Text="Appointment Details" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+        <Border Background="White" BorderBrush="#E0E7F0" BorderThickness="1" CornerRadius="8" Padding="16"><StackPanel>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Title / Guest name"/><TextBox x:Name="TitleTextBox" Margin="0,4,0,12"/>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Camper"/><ComboBox x:Name="CamperComboBox" DisplayMemberPath="Content" Margin="0,4,0,12"/>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Start"/>
+        <Grid Margin="0,4,0,12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+            <local:DatePicker x:Name="StartDatePicker"/><ComboBox x:Name="StartTimeComboBox" Style="{StaticResource TimeComboBoxStyle}" Grid.Column="1" Margin="8,0,0,0"><ComboBoxItem Content="00:00"/><ComboBoxItem Content="12:00"/></ComboBox>
+        </Grid>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Finish (exclusive)"/>
+        <Grid Margin="0,4,0,12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+            <local:DatePicker x:Name="FinishDatePicker"/><ComboBox x:Name="FinishTimeComboBox" Style="{StaticResource TimeComboBoxStyle}" Grid.Column="1" Margin="8,0,0,0"><ComboBoxItem Content="00:00"/><ComboBoxItem Content="12:00"/></ComboBox>
+        </Grid>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Color"/><ComboBox x:Name="ColorComboBox" Margin="0,4,0,12"/>
+        <TextBlock x:Name="ValidationText" Foreground="#B42318" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        </StackPanel></Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0"><Button Content="Cancel" IsCancel="True" Padding="18,6" Margin="0,0,8,0"/><Button x:Name="SaveButton" Style="{StaticResource PrimaryButton}" Content="Save" IsDefault="True" Padding="18,6"/></StackPanel>
+    </StackPanel>
+</Window>
