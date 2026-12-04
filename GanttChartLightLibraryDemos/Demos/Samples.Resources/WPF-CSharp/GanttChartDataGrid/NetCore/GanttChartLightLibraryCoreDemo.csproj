@@ -45,7 +45,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="DlhSoft.GanttChartLightLibrary" Version="4.3.43.6" />
+    <PackageReference Include="DlhSoft.GanttChartLibrary.wpf" Version="4.3.50" />
   </ItemGroup>
 
   <ItemGroup>
@@ -86,4 +86,32 @@
     <Resource Include="Images\ZoomIn.png" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="Images\Alicia.png" />
+    <Resource Include="Images\Alicia.png" />
+    <None Remove="Images\Clarissa.png" />
+    <Resource Include="Images\Clarissa.png" />
+    <None Remove="Images\Denis.png" />
+    <Resource Include="Images\Denis.png" />
+    <None Remove="Images\Flag.png" />
+    <Resource Include="Images\Flag.png" />
+    <None Remove="Images\Joanna.png" />
+    <Resource Include="Images\Joanna.png" />
+    <None Remove="Images\MeetingRoom.png" />
+    <Resource Include="Images\MeetingRoom.png" />
+    <None Remove="Images\People.png" />
+    <Resource Include="Images\People.png" />
+    <None Remove="Images\Person.png" />
+    <Resource Include="Images\Person.png" />
+    <None Remove="Images\Printer.png" />
+    <Resource Include="Images\Printer.png" />
+    <None Remove="Images\ResourceAdd.png" />
+    <Resource Include="Images\ResourceAdd.png" />
+    <None Remove="Images\ResourceDelete.png" />
+    <Resource Include="Images\ResourceDelete.png" />
+    <None Remove="Images\Steven.png" />
+    <Resource Include="Images\Steven.png" />
+    <None Remove="Images\Tyson.png" />
+    <Resource Include="Images\Tyson.png" />
+  </ItemGroup>
 </Project>

@@ -10,54 +10,169 @@ Class MainWindow
     Public Sub New()
         InitializeComponent()
 
-        Dim item0 As GanttChartItem = GanttChartDataGrid.Items(0)
+        AddHandler GanttChartDataGrid.PreparingCellForEdit, AddressOf GanttChartDataGrid_PreparingCellForEdit
+        Dim applicationName = Me.GetType().Assembly.GetName().Name
 
-        Dim item1 As GanttChartItem = GanttChartDataGrid.Items(1)
-        item1.Start = DateTime.Today.Add(TimeSpan.Parse("08:00:00"))
-        item1.Finish = DateTime.Today.Add(TimeSpan.Parse("16:00:00"))
-        item1.CompletedFinish = DateTime.Today.Add(TimeSpan.Parse("12:00:00"))
-        item1.AssignmentsContent = "Resource 1"
+        Dim monthStart As DateTime = DateTime.Today.Add(TimeSpan.Parse("08:00:00"))
 
-        Dim item2 As GanttChartItem = GanttChartDataGrid.Items(2)
-        item2.Start = DateTime.Today.AddDays(1).Add(TimeSpan.Parse("08:00:00"))
-        item2.Finish = DateTime.Today.AddDays(2).Add(TimeSpan.Parse("16:00:00"))
-        ' Important note: CompletedFinish value defaults to DateTime.Today, therefore you should always set it to a Start (or a value between Start and Finish) when you initialize a past task item! In this example we don't set it as the task is in the future.
-        item2.AssignmentsContent = "Resource 1, Resource 2"
-        item2.Predecessors.Add(New PredecessorItem() With {.Item = item1})
+        Dim itemPlanning As GanttChartItem = GanttChartDataGrid.Items(0)
 
-        Dim item3 As GanttChartItem = GanttChartDataGrid.Items(3)
-        item3.Predecessors.Add(New PredecessorItem() With {.Item = item0, .DependencyType = DependencyType.StartStart})
+        Dim itemAnalysis As GanttChartItem = GanttChartDataGrid.Items(1)
+        itemAnalysis.Start = monthStart.AddHours(8)
+        itemAnalysis.Finish = monthStart.AddDays(3).AddHours(16)
+        itemAnalysis.CompletedFinish = itemAnalysis.Start
+        itemAnalysis.AssignmentsContent = "Clarissa Candelaria [50%]"
 
-        Dim item4 As GanttChartItem = GanttChartDataGrid.Items(4)
-        item4.Start = DateTime.Today.Add(TimeSpan.Parse("08:00:00"))
-        item4.Finish = DateTime.Today.AddDays(2).Add(TimeSpan.Parse("12:00:00"))
+        Dim itemRequirements As GanttChartItem = GanttChartDataGrid.Items(2)
+        itemRequirements.Start = monthStart.AddHours(8)
+        itemRequirements.Finish = monthStart.AddDays(4).AddHours(16)
+        itemRequirements.CompletedFinish = itemRequirements.Start
+        itemRequirements.AssignmentsContent = "Clarissa Candelaria [50%], Tyson Lamberson"
 
-        Dim item6 As GanttChartItem = GanttChartDataGrid.Items(6)
-        item6.Start = DateTime.Today.Add(TimeSpan.Parse("08:00:00"))
-        item6.Finish = DateTime.Today.AddDays(3).Add(TimeSpan.Parse("12:00:00"))
-        item6.BaselineStart = item6.Start
-        item6.BaselineFinish = item6.Finish
+        Dim itemReview As GanttChartItem = GanttChartDataGrid.Items(3)
+        itemReview.Start = monthStart.AddDays(5).AddHours(16)
+        itemReview.CompletedFinish = itemReview.Start
+        itemReview.AssignmentsContent = "Clarissa Candelaria"
 
-        Dim item7 As GanttChartItem = GanttChartDataGrid.Items(7)
-        item7.Start = DateTime.Today.AddDays(4)
-        item7.IsMilestone = True
-        item7.Predecessors.Add(New PredecessorItem() With {.Item = item4})
-        item7.Predecessors.Add(New PredecessorItem() With {.Item = item6})
-        item7.BaselineStart = DateTime.Today.AddDays(3).Add(TimeSpan.Parse("12:00:00"))
+        Dim itemArhitecture As GanttChartItem = GanttChartDataGrid.Items(4)
+        itemArhitecture.Start = monthStart.AddDays(3).AddHours(8)
+        itemArhitecture.Finish = monthStart.AddDays(6).AddHours(12)
+        itemArhitecture.CompletedFinish = itemArhitecture.Start
+        itemArhitecture.AssignmentsContent = "Steven Rush [50%], Meeting room"
 
-        Dim item8 As GanttChartItem = GanttChartDataGrid.Items(8)
-        item8.Start = DateTime.Today.AddDays(3).Add(TimeSpan.Parse("12:00:00"))
-        item8.Finish = DateTime.Today.AddDays(6).Add(TimeSpan.Parse("14:00:00"))
-        item8.AssignmentsContent = "Resource 1 [50%], Resource 2 [75%]"
-        item8.BaselineStart = DateTime.Today.Add(TimeSpan.Parse("12:00:00"))
-        item8.BaselineFinish = DateTime.Today.AddDays(4).Add(TimeSpan.Parse("14:00:00"))
+        Dim itemDesign As GanttChartItem = GanttChartDataGrid.Items(5)
+        itemDesign.Start = monthStart.AddDays(5).AddHours(10)
+        itemDesign.Finish = monthStart.AddDays(8).AddHours(12)
+        itemDesign.CompletedFinish = itemDesign.Start
+        itemDesign.AssignmentsContent = "Steven Rush [50%]"
 
-        Dim item9 As GanttChartItem = GanttChartDataGrid.Items(9)
-        item9.Start = DateTime.Today.AddDays(6).Add(TimeSpan.Parse("08:00:00"))
-        item9.Finish = DateTime.Today.AddDays(6).Add(TimeSpan.Parse("16:00:00"))
-        item9.AssignmentsContent = "Resource 1"
-        item9.BaselineStart = DateTime.Today.AddDays(4).Add(TimeSpan.Parse("12:00:00"))
-        item9.BaselineFinish = DateTime.Today.AddDays(6).Add(TimeSpan.Parse("16:00:00"))
+        Dim itemDevelopment As GanttChartItem = GanttChartDataGrid.Items(6)
+
+        Dim itemStartdevelopment As GanttChartItem = GanttChartDataGrid.Items(7)
+        itemStartdevelopment.Start = monthStart.AddHours(8)
+        itemStartdevelopment.CompletedFinish = itemStartdevelopment.Start
+        itemStartdevelopment.AssignmentsContent = "Steven Rush"
+
+        Dim itemDatetimes As GanttChartItem = GanttChartDataGrid.Items(8)
+        itemDatetimes.Start = monthStart.AddDays(3).AddHours(8)
+        itemDatetimes.Finish = monthStart.AddDays(6).AddHours(12)
+        itemDatetimes.CompletedFinish = monthStart.AddDays(4).AddHours(12)
+        itemDatetimes.AssignmentsContent = "Joanna Mcamis"
+
+        Dim itemSchedules As GanttChartItem = GanttChartDataGrid.Items(9)
+        itemSchedules.Start = monthStart.AddDays(3).AddHours(8)
+        itemSchedules.Finish = monthStart.AddDays(6).AddHours(12)
+        itemSchedules.CompletedFinish = monthStart.AddDays(4).AddHours(12)
+        itemSchedules.AssignmentsContent = "Clarissa Candelaria"
+
+        Dim itemAutomationtestingfunctions As GanttChartItem = GanttChartDataGrid.Items(10)
+        itemAutomationtestingfunctions.Start = monthStart.AddDays(3).AddHours(8)
+        itemAutomationtestingfunctions.Finish = monthStart.AddDays(11).AddHours(12)
+        itemAutomationtestingfunctions.CompletedFinish = itemAutomationtestingfunctions.Start
+        itemAutomationtestingfunctions.AssignmentsContent = "Tyson Lamberson [50%]"
+
+        Dim itemChart As GanttChartItem = GanttChartDataGrid.Items(11)
+
+        Dim itemBars As GanttChartItem = GanttChartDataGrid.Items(12)
+        itemBars.Start = monthStart.AddDays(1).AddHours(8)
+        itemBars.Finish = monthStart.AddDays(4).AddHours(16)
+        itemBars.CompletedFinish = monthStart.AddDays(6).AddHours(16)
+        itemBars.AssignmentsContent = "Clarissa Candelaria [50%]"
+
+        Dim itemSummarybars As GanttChartItem = GanttChartDataGrid.Items(13)
+        itemSummarybars.Start = monthStart.AddDays(5).AddHours(8)
+        itemSummarybars.Finish = monthStart.AddDays(8).AddHours(16)
+        itemSummarybars.CompletedFinish = itemSummarybars.Start
+        itemSummarybars.AssignmentsContent = "Steven Rush [50%]"
+
+        Dim itemChartReview As GanttChartItem = GanttChartDataGrid.Items(14)
+        itemChartReview.Start = monthStart.AddDays(8).AddHours(16)
+        itemChartReview.CompletedFinish = itemChartReview.Start
+
+        Dim itemLinks As GanttChartItem = GanttChartDataGrid.Items(15)
+        itemLinks.Start = monthStart.AddDays(6).AddHours(8)
+        itemLinks.Finish = monthStart.AddDays(9).AddHours(16)
+        itemLinks.CompletedFinish = itemLinks.Start
+        itemLinks.AssignmentsContent = "Steven Rush [50%]"
+
+        Dim itemDiagramfunctions As GanttChartItem = GanttChartDataGrid.Items(16)
+        itemDiagramfunctions.Start = monthStart.AddDays(4).AddHours(8)
+        itemDiagramfunctions.Finish = monthStart.AddDays(7).AddHours(12)
+        itemDiagramfunctions.CompletedFinish = itemDiagramfunctions.Start
+        itemDiagramfunctions.AssignmentsContent = "Tyson Lamberson [50%]"
+
+        Dim itemQualityassurance As GanttChartItem = GanttChartDataGrid.Items(17)
+        itemQualityassurance.Start = monthStart.AddDays(1).AddHours(8)
+        itemQualityassurance.Finish = monthStart.AddDays(16).AddHours(16)
+        itemQualityassurance.CompletedFinish = itemQualityassurance.Start
+        itemQualityassurance.AssignmentsContent = "Denis Kaelin, Printer"
+
+        Dim itemProjectdelivery As GanttChartItem = GanttChartDataGrid.Items(18)
+        itemProjectdelivery.Start = monthStart.AddDays(9).AddHours(8)
+        itemProjectdelivery.Finish = monthStart.AddDays(11).AddHours(12)
+        itemProjectdelivery.CompletedFinish = itemProjectdelivery.Start
+        itemProjectdelivery.AssignmentsContent = "Clarissa Candelaria, Meeting room"
+
+        Dim itemMaintenance As GanttChartItem = GanttChartDataGrid.Items(19)
+        itemMaintenance.Start = monthStart.AddDays(11).AddHours(12)
+        itemMaintenance.Finish = monthStart.AddDays(17).AddHours(12)
+        itemMaintenance.CompletedFinish = itemMaintenance.Start
+
+        Dim itemMarketing As GanttChartItem = GanttChartDataGrid.Items(20)
+        itemMarketing.Start = monthStart.AddDays(9).AddHours(12)
+        itemMarketing.Finish = monthStart.AddDays(14).AddHours(12)
+        itemMarketing.CompletedFinish = itemMarketing.Start
+
+        Dim itemPreparations As GanttChartItem = GanttChartDataGrid.Items(21)
+        itemPreparations.Start = monthStart.AddDays(9).AddHours(8)
+        itemPreparations.CompletedFinish = itemPreparations.Start
+        itemPreparations.AssignmentsContent = "Joanna Mcamis, Alicia Rock"
+
+        Dim itemColors As GanttChartItem = GanttChartDataGrid.Items(22)
+        itemColors.Start = monthStart.AddDays(10).AddHours(8)
+        itemColors.Finish = monthStart.AddDays(13).AddHours(12)
+        itemColors.CompletedFinish = itemColors.Start
+        itemColors.AssignmentsContent = "Joanna Mcamis [25%]"
+
+        Dim itemLogo As GanttChartItem = GanttChartDataGrid.Items(23)
+        itemLogo.Start = monthStart.AddDays(10).AddHours(8)
+        itemLogo.Finish = monthStart.AddDays(13).AddHours(12)
+        itemLogo.CompletedFinish = itemLogo.Start
+        itemLogo.AssignmentsContent = "Alicia Rock [25%]"
+
+        Dim itemSamplesapp As GanttChartItem = GanttChartDataGrid.Items(24)
+        itemSamplesapp.Start = monthStart.AddDays(10).AddHours(8)
+        itemSamplesapp.Finish = monthStart.AddDays(15).AddHours(12)
+        itemSamplesapp.CompletedFinish = itemSamplesapp.Start
+        itemSamplesapp.AssignmentsContent = "Clarissa Candelaria"
+
+        Dim itemScreenshots As GanttChartItem = GanttChartDataGrid.Items(25)
+        itemScreenshots.Start = monthStart.AddDays(11).AddHours(8)
+        itemScreenshots.Finish = monthStart.AddDays(14).AddHours(16)
+        itemScreenshots.CompletedFinish = itemScreenshots.Start
+        itemScreenshots.AssignmentsContent = "Joanna Mcamis"
+
+        Dim itemVideos As GanttChartItem = GanttChartDataGrid.Items(26)
+        itemVideos.Start = monthStart.AddDays(14).AddHours(8)
+        itemVideos.Finish = monthStart.AddDays(17).AddHours(16)
+        itemVideos.CompletedFinish = itemVideos.Start
+        itemVideos.AssignmentsContent = "Alicia Rock [50%]"
+
+        itemDevelopment.Predecessors.Add(New PredecessorItem With {.Item = itemPlanning, .DependencyType = DependencyType.StartStart})
+        itemArhitecture.Predecessors.Add(New PredecessorItem With {.Item = itemRequirements, .Lag = TimeSpan.FromHours(2)})
+        itemDatetimes.Predecessors.Add(New PredecessorItem With {.Item = itemArhitecture})
+        itemDatetimes.Predecessors.Add(New PredecessorItem With {.Item = itemDesign})
+        itemAutomationtestingfunctions.Predecessors.Add(New PredecessorItem With {.Item = itemSchedules})
+
+        ' Initialize baselines for the tasks used by the baseline display example.
+        itemStartdevelopment.BaselineStart = itemStartdevelopment.Start
+        itemDatetimes.BaselineStart = itemDatetimes.Start
+        itemDatetimes.BaselineFinish = itemDatetimes.Finish
+        itemSchedules.BaselineStart = itemSchedules.Start
+        itemSchedules.BaselineFinish = itemSchedules.Finish
+        itemAutomationtestingfunctions.BaselineStart = itemAutomationtestingfunctions.Start
+        itemAutomationtestingfunctions.BaselineFinish = itemAutomationtestingfunctions.Finish
+
 
         ' You may uncomment the next lines of code to set default schedule and timeline visibility settings for the Gantt Chart.
         '' Working week: between Tuesday and Saturday.
@@ -83,7 +198,7 @@ Class MainWindow
         ' GanttChartDataGrid.AddWorkingDayTimeBreak(TimeOfDay.Parse("11:30"), TimeOfDay.Parse("12:30"))
 
         ' You may uncomment the next lines of code to set specific schedule settings for Task 3.
-        'item8.Schedule = New Schedule(DayOfWeek.Sunday, DayOfWeek.Thursday, TimeSpan.Parse("10:00:00"), TimeSpan.Parse("14:00:00"), _
+        'itemSchedules.Schedule = New Schedule(DayOfWeek.Sunday, DayOfWeek.Thursday, TimeSpan.Parse("10:00:00"), TimeSpan.Parse("14:00:00"), _
         '                              New TimeInterval() {New TimeInterval(DateTime.Today.AddDays(4), DateTime.Today.AddDays(4).Add(TimeOfDay.MaxValue)), New TimeInterval(DateTime.Today.AddDays(8), DateTime.Today.AddDays(10).Add(TimeSpan.Parse("12:00:00")))}, Function([date])
         '                                                                                                                                                                                                                                                                If [date].Day Mod 10 = 0 Then
         '                                                                                                                                                                                                                                                                    Return New DayTimeInterval() {New DayTimeInterval(TimeOfDay.MinValue, TimeOfDay.Parse("12:00:00")), New DayTimeInterval(TimeOfDay.Parse("12:30:00"), TimeOfDay.Parse("13:00:00"))}
@@ -95,18 +210,7 @@ Class MainWindow
         ' GanttChartDataGrid.IsIndividualItemNonworkingTimeHighlighted = True
 
         ' Optionally, disable auto-scheduling for individual items (i.e. turn on manual scheduling) by setting item.AreDependencyConstraintsEnabled = false (overriding component.AreTaskDependencyConstraintsEnabled == true).
-        ' item2.AreDependencyConstraintsEnabled = False
-
-        For i As Integer = 5 To 25
-            GanttChartDataGrid.Items.Add(
-                New GanttChartItem With
-                {
-                    .Content = "Task " + i.ToString(),
-                    .Indentation = CInt(IIf(i >= 8 And i Mod 3 = 2, 0, 1)),
-                    .Start = DateTime.Today.AddDays(CInt(IIf(i <= 8, (i - 4) * 3, i - 8))),
-                    .Finish = DateTime.Today.AddDays(CInt(IIf(i <= 8, (i - 4) * 3 + CInt(IIf(i > 8, 6, 1)), i - 2)) + 1)
-                })
-        Next
+        ' itemRequirements.AreDependencyConstraintsEnabled = False
 
         ' You may uncomment the next lines of code to test the component performance:
         ' For i As Integer = 26 To 4096
@@ -119,31 +223,37 @@ Class MainWindow
         '        })
         ' Next
 
-        ' Optionally, define assignable resources.
-        GanttChartDataGrid.AssignableResources = New ObservableCollection(Of String) From {"Resource 1", "Resource 2", "Resource 3",
-                                                                                           "Material 1", "Material 2"}
+        ' Optionally, define assignable resources and their images.
+        GanttChartDataGrid.AssignableResources = New ObservableCollection(Of String) From {"Clarissa Candelaria", "Tyson Lamberson", "Steven Rush", "Joanna Mcamis", "Denis Kaelin", "Alicia Rock", "Meeting room", "Printer"}
+        ' GanttChartDataGrid.DisplayAssignedResourceImagesOnly = True
+        GanttChartDataGrid.ResourceImages = New Dictionary(Of String, ImageSource) From {
+            {"Clarissa Candelaria", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Clarissa.png", applicationName), UriKind.Absolute))},
+            {"Tyson Lamberson", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Tyson.png", applicationName), UriKind.Absolute))},
+            {"Steven Rush", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Steven.png", applicationName), UriKind.Absolute))},
+            {"Joanna Mcamis", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Joanna.png", applicationName), UriKind.Absolute))},
+            {"Denis Kaelin", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Denis.png", applicationName), UriKind.Absolute))},
+            {"Alicia Rock", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Alicia.png", applicationName), UriKind.Absolute))},
+            {"Meeting room", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/MeetingRoom.png", applicationName), UriKind.Absolute))},
+            {"Printer", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Printer.png", applicationName), UriKind.Absolute))}}
 
-        ' Optionally, define the quantity values to consider when leveling resources, indicating maximum material amounts available for use at the same time.
-        GanttChartDataGrid.ResourceQuantities = New Dictionary(Of String, Double) From {{"Material 1", 4}, {"Material 2", Double.PositiveInfinity}}
-        item4.AssignmentsContent = "Material 1 [300%]"
-        item6.AssignmentsContent = "Material 1 [250%], Material 2"
-
+        ' Quantities used when leveling material resources.
+        GanttChartDataGrid.ResourceQuantities = New Dictionary(Of String, Double) From {{"Meeting room", 4}, {"Printer", Double.PositiveInfinity}}
         ' Optionally, define task and resource costs.
         ' GanttChartDataGrid.TaskInitiationCost = 5
-        item4.ExecutionCost = 50
+        itemArhitecture.ExecutionCost = 50
         ' GanttChartDataGrid.DefaultResourceUsageCost = 1
-        ' GanttChartDataGrid.SpecificResourceUsageCosts = New Dictionary(Of String, Double) From {{"Resource 1", 2}, {"Material 1", 7}}
+        ' GanttChartDataGrid.SpecificResourceUsageCosts = New Dictionary(Of String, Double) From {{"Clarissa Candelaria", 2}, {"Meeting room", 7}}
         GanttChartDataGrid.DefaultResourceHourCost = 10
-        GanttChartDataGrid.SpecificResourceHourCosts = New Dictionary(Of String, Double) From {{"Resource 1", 20}, {"Material 2", 0.5}}
+        GanttChartDataGrid.SpecificResourceHourCosts = New Dictionary(Of String, Double) From {{"Clarissa Candelaria", 20}, {"Printer", 0.5}}
 
         ' Optionally, set HasFixedEffort to automatically update item assignment allocation units rather than effort upon duration changes.
-        ' item6.HasFixedEffort = True
+        ' itemStartdevelopment.HasFixedEffort = True
 
         ' Optionally, set RequiresMinSchedulingBreaks to ensure specific items are scheduled with the minimum possible number of nonworking time breaks (e.g. nights, weekends).
-        ' item6.RequiresMinSchedulingBreaks = True
+        ' itemStartdevelopment.RequiresMinSchedulingBreaks = True
 
         ' Optionally, set LevelingPrority values to be considered upon leveling resources (default is zero).
-        ' item6.LevelingPriority = 1000
+        ' itemStartdevelopment.LevelingPriority = 1000
 
         ' Optionally, set AreHierarchyConstraintsEnabled to false to increase performance when you perform hierarchy validation in your application logic.
         GanttChartDataGrid.AreHierarchyConstraintsEnabled = False
@@ -156,7 +266,7 @@ Class MainWindow
     End Sub
 
     Private themeResourceDictionary As ResourceDictionary
-    Private theme As String = "Generic-bright"
+    Private theme As String = "Coastal-blue"
     Public Sub New(theme As String)
         Me.New()
         Me.theme = theme
@@ -167,9 +277,79 @@ Class MainWindow
         MyBase.OnApplyTemplate()
     End Sub
     Private Sub LoadTheme()
+        If Not themeResourceDictionary Is Nothing Then
+            GanttChartDataGrid.Resources.MergedDictionaries.Remove(themeResourceDictionary)
+            themeResourceDictionary = Nothing
+        End If
         If theme Is Nothing Or theme = "Default" Or theme = "Aero" Then Return
         themeResourceDictionary = New ResourceDictionary With {.Source = New Uri("/" + Me.GetType().Assembly.GetName().Name + ";component/Themes/" + theme + ".xaml", UriKind.Relative)}
         GanttChartDataGrid.Resources.MergedDictionaries.Add(themeResourceDictionary)
+    End Sub
+
+    Public Shared ReadOnly IsSelectedProperty As DependencyProperty = DependencyProperty.RegisterAttached("IsSelected", GetType(Boolean), GetType(MainWindow), New PropertyMetadata(False))
+    Public Shared Function GetIsSelected(obj As DependencyObject) As Boolean
+        Return CBool(obj.GetValue(IsSelectedProperty))
+    End Function
+    Public Shared Sub SetIsSelected(obj As DependencyObject, value As Boolean)
+        obj.SetValue(IsSelectedProperty, value)
+    End Sub
+
+    Private highlightedItem As GanttChartItem
+    Private taskToolTipTemplate As DataTemplate
+    Private isCompletionThumbDragging As Boolean
+
+    Private Sub CompletionThumb_PreviewMouseLeftButtonDown(sender As Object, e As MouseButtonEventArgs)
+        If Not isCompletionThumbDragging Then taskToolTipTemplate = GanttChartDataGrid.ToolTipTemplate
+        isCompletionThumbDragging = True
+        GanttChartDataGrid.ToolTipTemplate = TryCast(Resources("CompletionOnlyToolTipTemplate"), DataTemplate)
+    End Sub
+
+    Private Sub CompletionThumb_PreviewMouseLeftButtonUp(sender As Object, e As MouseButtonEventArgs)
+        RestoreTaskToolTipTemplate()
+    End Sub
+
+    Private Sub CompletionThumb_LostMouseCapture(sender As Object, e As MouseEventArgs)
+        RestoreTaskToolTipTemplate()
+    End Sub
+
+    Private Sub RestoreTaskToolTipTemplate()
+        If Not isCompletionThumbDragging Then Return
+        isCompletionThumbDragging = False
+        If taskToolTipTemplate IsNot Nothing Then GanttChartDataGrid.ToolTipTemplate = taskToolTipTemplate
+    End Sub
+
+    Private Sub GanttChartDataGrid_MouseLeftButtonUp(sender As Object, e As MouseButtonEventArgs)
+        RestoreTaskToolTipTemplate()
+        Dim controlPosition = e.GetPosition(GanttChartDataGrid)
+        If controlPosition.X < GanttChartDataGrid.ActualWidth - GanttChartDataGrid.GanttChartView.ActualWidth Then Return
+        Dim frameworkElement = TryCast(e.OriginalSource, FrameworkElement)
+        Dim item = If(frameworkElement Is Nothing, Nothing, TryCast(frameworkElement.DataContext, GanttChartItem))
+        If highlightedItem IsNot Nothing Then
+            SetIsSelected(highlightedItem, False)
+            highlightedItem = Nothing
+        End If
+        If item Is Nothing Then Return
+        highlightedItem = item
+        SetIsSelected(highlightedItem, True)
+    End Sub
+
+    Private Sub GanttChartDataGrid_PreparingCellForEdit(sender As Object, e As DataGridPreparingCellForEditEventArgs)
+        ApplyCellEditorPadding(e.EditingElement)
+    End Sub
+
+    Private Shared Sub ApplyCellEditorPadding(element As DependencyObject)
+        ' Date/time editors manage their own spacing, including the popup controls.
+        If TypeOf element Is DateTimePicker Then Return
+        Dim textBox = TryCast(element, TextBox)
+        If textBox IsNot Nothing Then
+            textBox.Padding = New Thickness(4, 5, 4, 5)
+            textBox.VerticalContentAlignment = VerticalAlignment.Center
+            Return
+        End If
+        ' Include the task-name editor generated by the hierarchical column.
+        For i = 0 To VisualTreeHelper.GetChildrenCount(element) - 1
+            ApplyCellEditorPadding(VisualTreeHelper.GetChild(element, i))
+        Next
     End Sub
 
     ' Control area commands.
@@ -179,7 +359,7 @@ Class MainWindow
             MessageBox.Show("Cannot edit as the selection is empty; you should select an item first.", "Information", MessageBoxButton.OK)
             Return
         End If
-        Dim editItemDialog As New EditItemDialog With {.Owner = Application.Current.MainWindow, .DataContext = selectedItem}
+        Dim editItemDialog As New EditItemDialog With {.Owner = Application.Current.MainWindow, .DataContext = selectedItem, .Chart = GanttChartDataGrid, .AssignableResources = GanttChartDataGrid.AssignableResources}
         editItemDialog.ShowDialog()
     End Sub
     Private Sub AddNewButton_Click(sender As Object, e As RoutedEventArgs)
@@ -220,16 +400,18 @@ Class MainWindow
             Return
         End If
         items.Reverse()
-        ' If you have many items, you may use BeginInit and EndInit to avoid intermediate user interface updates.
-        ' GanttChartDataGrid.BeginInit()
+        Dim removableItems As New List(Of GanttChartItem)()
         For Each item As GanttChartItem In items
             If item.HasChildren Then
                 MessageBox.Show(String.Format("Cannot delete {0} because it has child items; remove its child items first.", item), "Information", MessageBoxButton.OK)
                 Continue For
             End If
+            removableItems.Add(item)
+        Next
+        If removableItems.Count = 0 Then Return
+        For Each item In removableItems
             GanttChartDataGrid.Items.Remove(item)
         Next
-        ' GanttChartDataGrid.EndInit()
     End Sub
     Private Sub IncreaseIndentationButton_Click(sender As Object, e As RoutedEventArgs)
         Dim items As New List(Of GanttChartItem)()

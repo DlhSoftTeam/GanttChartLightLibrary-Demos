@@ -2238,4 +2238,10 @@
   <ItemGroup><Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml.cs" /></ItemGroup>
   <ItemGroup><Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml" /></ItemGroup>
   <ItemGroup><Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml.vb" /></ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-CSharp\GanttChartDataGrid\MainFeatures\DateTimePicker.xaml" />
+    <Resource Include="Samples.Resources\WPF-CSharp\GanttChartDataGrid\MainFeatures\DateTimePicker.xaml.cs" />
+    <Resource Include="Samples.Resources\WPF-VisualBasic\GanttChartDataGrid\MainFeatures\DateTimePicker.xaml" />
+    <Resource Include="Samples.Resources\WPF-VisualBasic\GanttChartDataGrid\MainFeatures\DateTimePicker.xaml.vb" />
+  </ItemGroup>
 </Project>

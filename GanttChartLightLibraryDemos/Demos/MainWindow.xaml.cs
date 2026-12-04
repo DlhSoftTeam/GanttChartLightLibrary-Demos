@@ -490,6 +490,8 @@ namespace Demos
                                 "EditItemDialog.xaml",
                                 "EditItemDialog.xaml" + (!isVisualBasic ? ".cs" : ".vb")
                             };
+                            if (!isSilverlight)
+                                fileItems = fileItems.Concat(new[] { "DateTimePicker.xaml", "DateTimePicker.xaml" + (!isVisualBasic ? ".cs" : ".vb") }).ToArray();
                             break;
                         case "DataBinding":
                             fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb"), "CustomTaskItem" + (!isVisualBasic ? ".cs" : ".vb") };
