@@ -8,8 +8,6 @@
     </ResourceDictionary.MergedDictionaries>
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#C8E2F8"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#102235"/>
-    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#C8E2F8"/>
-    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#102235"/>
 
     <SolidColorBrush x:Key="DarkBackgroundBrush" Color="#1F252B"/>
     <SolidColorBrush x:Key="DarkHeaderBrush" Color="#10161C"/>
@@ -23,6 +21,8 @@
     <SolidColorBrush x:Key="DarkSelectionTextBrush" Color="#102235"/>
     <SolidColorBrush x:Key="DarkNonworkingBrush" Color="#2D353D"/>
     <SolidColorBrush x:Key="DarkAccentBrush" Color="#ACD8F5"/>
+    <SolidColorBrush x:Key="GridTaskIconBrush" Color="#ACD8F5"/>
+    <SolidColorBrush x:Key="GridTaskIconActiveBrush" Color="#2F8EC7"/>
     <SolidColorBrush x:Key="DarkAccentBorderBrush" Color="#C6E7FB"/>
     <SolidColorBrush x:Key="DarkCompletedBrush" Color="#82D4A8"/>
     <SolidColorBrush x:Key="DarkCompletedBorderBrush" Color="#A8E5BF"/>
