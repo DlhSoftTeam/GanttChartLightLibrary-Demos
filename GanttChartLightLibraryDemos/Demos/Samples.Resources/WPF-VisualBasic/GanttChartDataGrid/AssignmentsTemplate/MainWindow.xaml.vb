@@ -1,58 +1,63 @@
-﻿Imports DlhSoft.Windows.Controls
+Imports DlhSoft.Windows.Controls
+Imports System.Collections.Generic
+Imports System.Collections.ObjectModel
+Imports System.Windows.Media
+Imports System.Windows.Media.Imaging
 
-''' <summary>
-''' Interaction logic for MainWindow.xaml
-''' </summary>
 Partial Public Class MainWindow
     Inherits Window
 
     Public Sub New()
         InitializeComponent()
+        Dim applicationName As String = Me.GetType().Assembly.GetName().Name
+        GanttChartDataGrid.AssignableResources = New ObservableCollection(Of String) From {"Clarissa Candelaria", "Steven Rush", "Tyson Lamberson", "Joanna Mcamis"}
+        GanttChartDataGrid.ResourceImages = New Dictionary(Of String, ImageSource) From {
+            {"Clarissa Candelaria", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Clarissa.png", applicationName), UriKind.Absolute))},
+            {"Steven Rush", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Steven.png", applicationName), UriKind.Absolute))},
+            {"Tyson Lamberson", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Tyson.png", applicationName), UriKind.Absolute))},
+            {"Joanna Mcamis", New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Joanna.png", applicationName), UriKind.Absolute))}}
+        GanttChartDataGrid.DisplayAssignedResourceImagesOnly = True
 
-        Dim applicationName As String = Me.GetType().Namespace
+        Dim itemRequirements As GanttChartItem = GanttChartDataGrid.Items(1)
+        itemRequirements.Start = Date.Today.AddHours(8)
+        itemRequirements.Finish = Date.Today.AddDays(3).AddHours(16)
+        itemRequirements.CompletedFinish = Date.Today.AddHours(12)
+        itemRequirements.AssignmentsContent = "Clarissa Candelaria, Steven Rush [50%]"
 
-        Dim item0 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(0), CustomGanttChartItem)
+        Dim itemInterfaceDesign As GanttChartItem = GanttChartDataGrid.Items(2)
+        itemInterfaceDesign.Start = Date.Today.AddDays(2).AddHours(8)
+        itemInterfaceDesign.Finish = Date.Today.AddDays(5).AddHours(16)
+        itemInterfaceDesign.CompletedFinish = itemInterfaceDesign.Start
+        itemInterfaceDesign.AssignmentsContent = "Steven Rush"
+        itemInterfaceDesign.Predecessors.Add(New PredecessorItem With {.Item = itemRequirements})
 
-        Dim item1 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(1), CustomGanttChartItem)
-        item1.Start = Date.Today.Add(TimeSpan.Parse("08:00:00"))
-        item1.Finish = Date.Today.Add(TimeSpan.Parse("16:00:00"))
-        item1.CompletedFinish = Date.Today.Add(TimeSpan.Parse("12:00:00"))
-        item1.AssignmentsIconSource = New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Person 1.png", applicationName), UriKind.Absolute))
-        item1.AssignmentsContent = "Resource 1"
+        Dim itemImplementation As GanttChartItem = GanttChartDataGrid.Items(4)
+        itemImplementation.Start = Date.Today.AddDays(4).AddHours(8)
+        itemImplementation.Finish = Date.Today.AddDays(8).AddHours(16)
+        itemImplementation.CompletedFinish = itemImplementation.Start
+        itemImplementation.AssignmentsContent = "Clarissa Candelaria, Steven Rush [50%]"
+        itemImplementation.Predecessors.Add(New PredecessorItem With {.Item = itemInterfaceDesign})
 
-        Dim item2 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(2), CustomGanttChartItem)
-        item2.Start = Date.Today.AddDays(1).Add(TimeSpan.Parse("08:00:00"))
-        item2.Finish = Date.Today.AddDays(2).Add(TimeSpan.Parse("16:00:00"))
-        item2.AssignmentsIconSource = New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Persons.png", applicationName), UriKind.Absolute))
-        item2.AssignmentsContent = "Resource 1, Resource 2"
-        item2.Predecessors.Add(New PredecessorItem With {.Item = item1})
+        Dim itemTesting As GanttChartItem = GanttChartDataGrid.Items(5)
+        itemTesting.Start = Date.Today.AddDays(8).AddHours(8)
+        itemTesting.Finish = Date.Today.AddDays(12).AddHours(16)
+        itemTesting.CompletedFinish = itemTesting.Start
+        itemTesting.AssignmentsContent = "Tyson Lamberson"
+        itemTesting.Predecessors.Add(New PredecessorItem With {.Item = itemImplementation})
 
-        Dim item3 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(3), CustomGanttChartItem)
-        item3.Predecessors.Add(New PredecessorItem With {.Item = item0, .DependencyType = DependencyType.StartStart})
+        Dim itemDocumentation As GanttChartItem = GanttChartDataGrid.Items(6)
+        itemDocumentation.Start = Date.Today.AddDays(4).AddHours(8)
+        itemDocumentation.Finish = Date.Today.AddDays(8).AddHours(16)
+        itemDocumentation.CompletedFinish = itemDocumentation.Start
+        itemDocumentation.AssignmentsContent = "Joanna Mcamis [50%]"
+        itemDocumentation.Predecessors.Add(New PredecessorItem With {.Item = itemInterfaceDesign})
 
-        Dim item4 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(4), CustomGanttChartItem)
-        item4.Start = Date.Today.Add(TimeSpan.Parse("08:00:00"))
-        item4.Finish = Date.Today.AddDays(2).Add(TimeSpan.Parse("12:00:00"))
-        item4.AssignmentsIconSource = New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Person 2.png", applicationName), UriKind.Absolute))
-        item4.AssignmentsContent = "Resource 2"
-
-        Dim item6 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(6), CustomGanttChartItem)
-        item6.Start = Date.Today.Add(TimeSpan.Parse("08:00:00"))
-        item6.Finish = Date.Today.AddDays(3).Add(TimeSpan.Parse("12:00:00"))
-        item6.AssignmentsIconSource = New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Person 1.png", applicationName), UriKind.Absolute))
-        item6.AssignmentsContent = "Resource 1"
-
-        Dim item7 As CustomGanttChartItem = TryCast(GanttChartDataGrid.Items(7), CustomGanttChartItem)
-        item7.Start = Date.Today.AddDays(4)
-        item7.IsMilestone = True
-        item7.AssignmentsIconSource = New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Person 2.png", applicationName), UriKind.Absolute))
-        item7.AssignmentsContent = "Resource 2"
-        item7.Predecessors.Add(New PredecessorItem With {.Item = item4})
-        item7.Predecessors.Add(New PredecessorItem With {.Item = item6})
-
-        For i As Integer = 3 To 25
-            GanttChartDataGrid.Items.Add(New CustomGanttChartItem With {.Content = "Task " & i, .Indentation = If(i Mod 3 = 0, 0, 1), .Start = Date.Today.AddDays(If(i <= 8, (i - 4) * 2, i - 8)), .Finish = Date.Today.AddDays((If(i <= 8, (i - 4) * 2 + (If(i > 8, 6, 1)), i - 2)) + 2), .CompletedFinish = Date.Today.AddDays(If(i <= 8, (i - 4) * 2, i - 8)).AddDays(If(i Mod 6 = 4, 3, 0)), .AssignmentsIconSource = New BitmapImage(New Uri(String.Format("pack://application:,,,/{0};component/Images/Person {1}.png", applicationName, 1 + i Mod 2), UriKind.Absolute))})
-        Next i
+        Dim itemReleaseReview As GanttChartItem = GanttChartDataGrid.Items(7)
+        itemReleaseReview.Start = Date.Today.AddDays(10).AddHours(16)
+        itemReleaseReview.CompletedFinish = itemReleaseReview.Start
+        itemReleaseReview.AssignmentsContent = "Clarissa Candelaria, Tyson Lamberson, Joanna Mcamis"
+        itemReleaseReview.Predecessors.Add(New PredecessorItem With {.Item = itemTesting})
+        itemReleaseReview.Predecessors.Add(New PredecessorItem With {.Item = itemDocumentation})
     End Sub
 
     Private theme As String = "Generic-bright"
@@ -66,11 +71,8 @@ Partial Public Class MainWindow
         MyBase.OnApplyTemplate()
     End Sub
     Private Sub LoadTheme()
-        If theme Is Nothing OrElse theme = "Default" OrElse theme = "Aero" Then
-            Return
-        End If
-        Dim themeResourceDictionary = New ResourceDictionary With {.Source = New Uri("/" & Me.GetType().Assembly.GetName().Name & ";component/Themes/" & theme & ".xaml", UriKind.Relative)}
-        GanttChartDataGrid.Resources.MergedDictionaries.Add(themeResourceDictionary)
+        If theme Is Nothing OrElse theme = "Default" OrElse theme = "Aero" Then Return
+        Dim dictionary = New ResourceDictionary With {.Source = New Uri("/" & Me.GetType().Assembly.GetName().Name & ";component/Themes/" & theme & ".xaml", UriKind.Relative)}
+        GanttChartDataGrid.Resources.MergedDictionaries.Add(dictionary)
     End Sub
 End Class
-
