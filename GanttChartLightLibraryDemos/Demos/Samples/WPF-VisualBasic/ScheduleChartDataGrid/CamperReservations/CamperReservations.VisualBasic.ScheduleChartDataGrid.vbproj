@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{08E44BB1-0EBD-45E6-82FC-0C68DFB6DFA0}</ProjectGuid>
+    <ProjectGuid>{E48E843C-0F3D-48FD-81B3-BD8527F19139}</ProjectGuid>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <RootNamespace>Demos.WPF.VisualBasic.ScheduleChartDataGrid.CamperReservations</RootNamespace>
@@ -81,11 +81,29 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="DatePicker.xaml"><Generator>MSBuild:Compile</Generator></Page><Page Include="PrintDialog.xaml"><Generator>MSBuild:Compile</Generator></Page><Page Include="AppointmentDialog.xaml"><Generator>MSBuild:Compile</Generator></Page><Page Include="MainWindow.xaml">
+    <Page Include="DatePicker.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PrintDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AppointmentDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Compile Include="DatePicker.xaml.vb"><DependentUpon>DatePicker.xaml</DependentUpon></Compile><Compile Include="PrintDialog.xaml.vb"><DependentUpon>PrintDialog.xaml</DependentUpon></Compile><Compile Include="AppointmentDialog.xaml.vb"><DependentUpon>AppointmentDialog.xaml</DependentUpon></Compile><Compile Include="MainWindow.xaml.vb">
+    <Compile Include="DatePicker.xaml.vb">
+      <DependentUpon>DatePicker.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PrintDialog.xaml.vb">
+      <DependentUpon>PrintDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AppointmentDialog.xaml.vb">
+      <DependentUpon>AppointmentDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow.xaml.vb">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>
       </SubType>
@@ -106,15 +124,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-<Page Include="Themes\DlhSoft.xaml">
+    <Page Include="Themes\DlhSoft.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-<Page Include="Themes\Generic-blue.xaml">
+    <Page Include="Themes\Generic-blue.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-<Page Include="Themes\Generic-bright.xaml">
+    <Page Include="Themes\Generic-bright.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -211,4 +229,3 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>
-
