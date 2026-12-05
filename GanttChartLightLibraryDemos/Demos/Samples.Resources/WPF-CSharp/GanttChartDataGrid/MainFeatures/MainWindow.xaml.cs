@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -231,12 +231,12 @@ namespace Demos.WPF.CSharp.GanttChartDataGrid.MainFeatures
             //    },
             //    (date) => { // Optionally, specific nonworking intervals based on date parameter: recurrent breaks and holidays accepted.
             //        if (date.Day % 10 == 0) // First recurrence expression: on decade end days.
-            //            return new DayTimeInterval[] {
+            //            return new DayTimeInterval[] { 
             //                new DayTimeInterval(TimeOfDay.MinValue, TimeOfDay.Parse("12:00:00")), // Large interval off: first part of day.
             //                new DayTimeInterval(TimeOfDay.Parse("12:30:00"), TimeOfDay.Parse("13:00:00")) // Short break: fast lunch time.
             //            };
             //        else if (date.DayOfWeek != DayOfWeek.Monday) // Second recurrence expression: every day except Mondays.
-            //            return new DayTimeInterval[] {
+            //            return new DayTimeInterval[] { 
             //                new DayTimeInterval(TimeOfDay.Parse("12:00:00"), TimeOfDay.Parse("13:00:00")) // Break: regular lunch time.
             //            };
             //        return null; // Otherwise use regular timing only.
@@ -259,7 +259,7 @@ namespace Demos.WPF.CSharp.GanttChartDataGrid.MainFeatures
             // }
 
             // Optionally, define assignable resources.
-            GanttChartDataGrid.AssignableResources = new ObservableCollection<string> { "Clarissa Candelaria", "Tyson Lamberson", "Steven Rush",
+            GanttChartDataGrid.AssignableResources = new ObservableCollection<string> { "Clarissa Candelaria", "Tyson Lamberson", "Steven Rush", 
                                                                                         "Joanna Mcamis", "Denis Kaelin", "Alicia Rock", "Meeting room", "Printer" };
             // Optionally, display only images for assigned resources, instead of images and names (names are displayed as tooltips).
             //GanttChartDataGrid.DisplayAssignedResourceImagesOnly = true;
@@ -854,11 +854,11 @@ namespace Demos.WPF.CSharp.GanttChartDataGrid.MainFeatures
             commandsDockPanel.Children.Add(addResourceButton);
             commandsDockPanel.Children.Add(newResourceTextBox);
             dockPanel.Children.Add(resourceListBox);
-            addResourceButton.Click += delegate
-            {
+            addResourceButton.Click += delegate 
+            { 
                 var newResource = newResourceTextBox.Text;
                 if (!string.IsNullOrEmpty(newResource) && !resourceItems.Contains(newResource))
-                    resourceItems.Add(newResource);
+                    resourceItems.Add(newResource); 
                 newResourceTextBox.Clear();
                 resourceListBox.SelectedItem = newResource;
             };
@@ -944,9 +944,9 @@ namespace Demos.WPF.CSharp.GanttChartDataGrid.MainFeatures
         }
         private void ProjectStatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            var statistics = string.Format("Start:\t{0:d}\nFinish:\t{1:d}\nEffort:\t{2:0.##}h\nCompl.:\t{3:0.##%}\nCost:\t${4:0.##}",
-                GanttChartDataGrid.GetProjectStart(), GanttChartDataGrid.GetProjectFinish(),
-                GanttChartDataGrid.GetProjectEffort().TotalHours, GanttChartDataGrid.GetProjectCompletion(),
+            var statistics = string.Format("Start:\t{0:d}\nFinish:\t{1:d}\nEffort:\t{2:0.##}h\nCompl.:\t{3:0.##%}\nCost:\t${4:0.##}", 
+                GanttChartDataGrid.GetProjectStart(), GanttChartDataGrid.GetProjectFinish(), 
+                GanttChartDataGrid.GetProjectEffort().TotalHours, GanttChartDataGrid.GetProjectCompletion(), 
                 GanttChartDataGrid.GetProjectCost());
             MessageBox.Show(statistics, "Project statistics", MessageBoxButton.OK, MessageBoxImage.Information);
         }

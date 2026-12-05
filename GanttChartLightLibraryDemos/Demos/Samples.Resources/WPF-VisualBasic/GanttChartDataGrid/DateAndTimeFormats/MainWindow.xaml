@@ -9,13 +9,12 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="AppResources.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <DataTemplate x:Key="ScaleHeaderContentTemplate">
-                <Border Background="Transparent" MinWidth="48">
+            <DataTemplate x:Key="CustomScaleHeaderContentTemplate">
+                <Border Background="Transparent" MinWidth="64">
                     <TextBlock Text="{Binding}"
-                               Margin="8,0"
+                               Margin="4,0"
                                VerticalAlignment="Center"
-                               TextAlignment="Left"
-                               FontWeight="SemiBold"/>
+                               TextAlignment="Left"/>
                 </Border>
             </DataTemplate>
         </ResourceDictionary>
@@ -84,8 +83,8 @@
             <pdgcc:GanttChartDataGrid.Scales>
                 <!-- Set the scales collection in order to set HeaderContentFormat to supported built-in values (or Custom). -->
                 <pdgcc:ScaleCollection>
-                    <pdgcc:Scale ScaleType="Weeks" HeaderContentFormat="LongDate" HeaderBorderBrush="#E4EBF2" HeaderBorderThickness="0,0,1,1" HeaderContentTemplate="{StaticResource ScaleHeaderContentTemplate}" BorderBrush="#E4EBF2" BorderThickness="0,0,1,0"/>
-                    <pdgcc:Scale ScaleType="Days" HeaderContentFormat="Day" HeaderBorderBrush="#E4EBF2" HeaderBorderThickness="0,0,1,1" HeaderContentTemplate="{StaticResource ScaleHeaderContentTemplate}"/>
+                    <pdgcc:Scale ScaleType="Weeks" HeaderContentFormat="LongDate" HeaderBorderBrush="#E4EBF2" HeaderBorderThickness="0,0,1,1" HeaderContentTemplate="{StaticResource CustomScaleHeaderContentTemplate}" BorderBrush="#E4EBF2" BorderThickness="0,0,1,0"/>
+                    <pdgcc:Scale ScaleType="Days" HeaderContentFormat="Day" HeaderBorderBrush="#E4EBF2" HeaderBorderThickness="0,0,1,1" HeaderContentTemplate="{StaticResource CustomScaleHeaderContentTemplate}"/>
                 </pdgcc:ScaleCollection>
             </pdgcc:GanttChartDataGrid.Scales>
             <pdgcc:GanttChartDataGrid.Items>
@@ -102,4 +101,12 @@
         </pdgcc:GanttChartDataGrid>
     </DockPanel>
 </Window>
+
+
+
+
+
+
+
+
 
