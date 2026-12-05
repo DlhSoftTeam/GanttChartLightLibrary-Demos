@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -1589,6 +1589,10 @@
       <Project>{3d9828fa-63f3-4949-9861-64d693db5aeb}</Project>
       <Name>BasicUsage.ScheduleChartDataGrid</Name>
     </ProjectReference>
+    <ProjectReference Include="Samples\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\CamperReservations.ScheduleChartDataGrid.csproj">
+      <Project>{bbcc9abe-ea37-4bb2-9430-c53e9e8fc6d4}</Project>
+      <Name>CamperReservations.ScheduleChartDataGrid</Name>
+    </ProjectReference>
     <ProjectReference Include="Samples\WPF-CSharp\ScheduleChartDataGrid\CustomAppearance\CustomAppearance.ScheduleChartDataGrid.csproj">
       <Project>{817a505f-e8ee-463a-a692-9228d0bdbd05}</Project>
       <Name>CustomAppearance.ScheduleChartDataGrid</Name>
@@ -1608,10 +1612,6 @@
     <ProjectReference Include="Samples\WPF-CSharp\ScheduleChartDataGrid\Hierarchy\Hierarchy.ScheduleChartDataGrid.csproj">
       <Project>{6971f199-a0d7-44c4-9cf1-9911eff4c8c0}</Project>
       <Name>Hierarchy.ScheduleChartDataGrid</Name>
-    </ProjectReference>
-    <ProjectReference Include="Samples\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\CamperReservations.ScheduleChartDataGrid.csproj">
-      <Project>{66998378-C2F2-413E-B858-E8FF5982B522}</Project>
-      <Name>CamperReservations.ScheduleChartDataGrid</Name>
     </ProjectReference>
     <ProjectReference Include="Samples\WPF-CSharp\ScheduleChartDataGrid\ResourceMovingAndHierarchy\ResourceMovingAndHierarchy.ScheduleChartDataGrid.csproj">
       <Project>{B2C5A1ED-B6E6-43E1-BD37-F08267261390}</Project>
@@ -1889,6 +1889,10 @@
       <Project>{d6a757f1-95c4-476a-a612-de9d33dcdf98}</Project>
       <Name>BasicUsage.VisualBasic.ScheduleChartDataGrid</Name>
     </ProjectReference>
+    <ProjectReference Include="Samples\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\CamperReservations.VisualBasic.ScheduleChartDataGrid.vbproj">
+      <Project>{e48e843c-0f3d-48fd-81b3-bd8527f19139}</Project>
+      <Name>CamperReservations.VisualBasic.ScheduleChartDataGrid</Name>
+    </ProjectReference>
     <ProjectReference Include="Samples\WPF-VisualBasic\ScheduleChartDataGrid\CustomAppearance\CustomAppearance.VisualBasic.ScheduleChartDataGrid.vbproj">
       <Project>{57826e7c-8c7b-4d7c-8322-2894b6f43b9b}</Project>
       <Name>CustomAppearance.VisualBasic.ScheduleChartDataGrid</Name>
@@ -1908,10 +1912,6 @@
     <ProjectReference Include="Samples\WPF-VisualBasic\ScheduleChartDataGrid\Hierarchy\Hierarchy.VisualBasic.ScheduleChartDataGrid.vbproj">
       <Project>{c71d02a0-37c1-46e6-8d3c-87108b227a06}</Project>
       <Name>Hierarchy.VisualBasic.ScheduleChartDataGrid</Name>
-    </ProjectReference>
-    <ProjectReference Include="Samples\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\CamperReservations.VisualBasic.ScheduleChartDataGrid.vbproj">
-      <Project>{08E44BB1-0EBD-45E6-82FC-0C68DFB6DFA0}</Project>
-      <Name>CamperReservations.VisualBasic.ScheduleChartDataGrid</Name>
     </ProjectReference>
     <ProjectReference Include="Samples\WPF-VisualBasic\ScheduleChartDataGrid\ResourceMovingAndHierarchy\ResourceMovingAndHierarchy.VisualBasic.ScheduleChartDataGrid.vbproj">
       <Project>{213DF4E3-C438-4B17-9C83-63E543983ED6}</Project>
@@ -2230,14 +2230,30 @@
     <Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\AppointmentDialog.xaml" />
     <Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\AppointmentDialog.xaml.vb" />
   </ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml.cs" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml.vb" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml.cs" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml" /></ItemGroup>
-  <ItemGroup><Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml.vb" /></ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\PrintDialog.xaml.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-CSharp\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Samples.Resources\WPF-VisualBasic\ScheduleChartDataGrid\CamperReservations\DatePicker.xaml.vb" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Samples.Resources\WPF-CSharp\GanttChartDataGrid\MainFeatures\DateTimePicker.xaml" />
     <Resource Include="Samples.Resources\WPF-CSharp\GanttChartDataGrid\MainFeatures\DateTimePicker.xaml.cs" />
