@@ -41,7 +41,7 @@
         <GradientStop Color="#A2AAB2" Offset="0"/>
         <GradientStop Color="#7C8791" Offset="1"/>
     </LinearGradientBrush>
-<Style x:Key="DarkColumnHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource ColumnHeaderStyle2}">
+    <Style x:Key="DarkColumnHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource ColumnHeaderStyle2}">
         <Setter Property="Background" Value="{StaticResource DarkHeaderBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource DarkHeaderTextBrush}"/>
                 <Setter Property="TextElement.Foreground" Value="{StaticResource DarkHeaderTextBrush}"/>

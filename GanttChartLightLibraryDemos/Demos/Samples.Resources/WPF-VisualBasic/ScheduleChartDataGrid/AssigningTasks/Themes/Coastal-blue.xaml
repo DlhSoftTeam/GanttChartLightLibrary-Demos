@@ -19,7 +19,7 @@
     <SolidColorBrush x:Key="ModernSelectionBrush" Color="#E6F1FB"/>
     <SolidColorBrush x:Key="ModernSelectionBorderBrush" Color="#CADDEE"/>
     <SolidColorBrush x:Key="ModernNonworkingBrush" Color="#F5F8FA"/>
-    <SolidColorBrush x:Key="ModernDependencyBrush" Color="#B7C9DB"/>
+    <SolidColorBrush x:Key="ModernDependencyBrush" Color="#8FAFC8"/>
     <SolidColorBrush x:Key="ModernMilestoneBrush" Color="#E7B06D"/>
     <SolidColorBrush x:Key="ModernHeaderBrush" Color="#F5F6F7"/>
     <LinearGradientBrush x:Key="ModernSummaryBarFill" StartPoint="0.5,0" EndPoint="0.5,1">

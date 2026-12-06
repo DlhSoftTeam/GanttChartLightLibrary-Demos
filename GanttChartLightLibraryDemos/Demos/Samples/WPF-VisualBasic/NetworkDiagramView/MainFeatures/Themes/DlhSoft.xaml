@@ -8,8 +8,6 @@
     </ResourceDictionary.MergedDictionaries>
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#D9F4FF"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#082535"/>
-    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#D9F4FF"/>
-    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#082535"/>
 
 
     <LinearGradientBrush x:Key="ThemeStandardBarFill" StartPoint="0,0" EndPoint="1,1">
@@ -18,6 +16,8 @@
         <GradientStop Color="#A58DFF" Offset="1"/>
     </LinearGradientBrush>
     <SolidColorBrush x:Key="ThemeStandardBarStroke" Color="#A9F0FF"/>
+    <SolidColorBrush x:Key="GridTaskIconBrush" Color="#78D7FF"/>
+    <SolidColorBrush x:Key="GridTaskIconActiveBrush" Color="#168FCB"/>
     <LinearGradientBrush x:Key="ThemeCompletedBarFill" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#C6F36F" Offset="0"/>
         <GradientStop Color="#65DE74" Offset="1"/>

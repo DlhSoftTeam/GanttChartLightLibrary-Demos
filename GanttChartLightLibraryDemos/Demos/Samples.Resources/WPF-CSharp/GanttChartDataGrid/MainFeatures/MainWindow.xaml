@@ -101,186 +101,186 @@
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" CanContentScroll="False">
                 <StackPanel Style="{StaticResource RibbonStyle}">
                     <Border Style="{StaticResource RibbonPanelStyle}">
-                    <StackPanel>
-                        <ContentControl Content="Items" Style="{StaticResource RibbonHeaderStyle}"/>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <Button x:Name="AddNewButton" ToolTipService.ToolTip="Add new item" Click="AddNewButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/AddNew.png"/>
-                            </Button>
-                            <Button x:Name="InsertNewButton" ToolTipService.ToolTip="Insert new item before selection" Click="InsertNewButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/InsertNew.png"/>
-                            </Button>
-                            <Button x:Name="EditButton" ToolTipService.ToolTip="Edit selected item" Click="EditButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Edit.png"/>
-                            </Button>
-                            <Button x:Name="DeleteButton" ToolTipService.ToolTip="Delete selected item(s)" Click="DeleteButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Delete.png"/>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="DecreaseIndentationButton" ToolTipService.ToolTip="Decrease selected item(s) indentation" Click="DecreaseIndentationButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/DecreaseIndentation.png"/>
-                            </Button>
-                            <Button x:Name="IncreaseIndentationButton" ToolTipService.ToolTip="Increase selected item(s) indentation" Click="IncreaseIndentationButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/IncreaseIndentation.png"/>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="SetColorButton" ToolTipService.ToolTip="Set custom bar color to selected item(s)" Click="SetColorButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/SetColor.png"/>
-                            </Button>
+                        <StackPanel>
+                            <ContentControl Content="Items" Style="{StaticResource RibbonHeaderStyle}"/>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <Button x:Name="AddNewButton" ToolTipService.ToolTip="Add new item" Click="AddNewButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/AddNew.png"/>
+                                </Button>
+                                <Button x:Name="InsertNewButton" ToolTipService.ToolTip="Insert new item before selection" Click="InsertNewButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/InsertNew.png"/>
+                                </Button>
+                                <Button x:Name="EditButton" ToolTipService.ToolTip="Edit selected item" Click="EditButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Edit.png"/>
+                                </Button>
+                                <Button x:Name="DeleteButton" ToolTipService.ToolTip="Delete selected item(s)" Click="DeleteButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Delete.png"/>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="DecreaseIndentationButton" ToolTipService.ToolTip="Decrease selected item(s) indentation" Click="DecreaseIndentationButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/DecreaseIndentation.png"/>
+                                </Button>
+                                <Button x:Name="IncreaseIndentationButton" ToolTipService.ToolTip="Increase selected item(s) indentation" Click="IncreaseIndentationButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/IncreaseIndentation.png"/>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="SetColorButton" ToolTipService.ToolTip="Set custom bar color to selected item(s)" Click="SetColorButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/SetColor.png"/>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <Button x:Name="CopyButton" ToolTipService.ToolTip="Copy selected item(s) to clipboard" Click="CopyButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Copy.png"/>
+                                </Button>
+                                <Button x:Name="PasteButton" ToolTipService.ToolTip="Paste item(s) from clipboard" Click="PasteButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Paste.png"/>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="MoveUpButton" ToolTipService.ToolTip="Move selected item(s) up" Click="MoveUpButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/MoveUp.png"/>
+                                </Button>
+                                <Button x:Name="MoveDownButton" ToolTipService.ToolTip="Move selected item(s) down" Click="MoveDownButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/MoveDown.png"/>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="UndoButton" ToolTipService.ToolTip="Undo previously recorded action" Click="UndoButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Undo.png"/>
+                                </Button>
+                                <Button x:Name="RedoButton" ToolTipService.ToolTip="Redo previously undone action" Click="RedoButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Redo.png"/>
+                                </Button>
+                            </StackPanel>
                         </StackPanel>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <Button x:Name="CopyButton" ToolTipService.ToolTip="Copy selected item(s) to clipboard" Click="CopyButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Copy.png"/>
-                            </Button>
-                            <Button x:Name="PasteButton" ToolTipService.ToolTip="Paste item(s) from clipboard" Click="PasteButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Paste.png"/>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="MoveUpButton" ToolTipService.ToolTip="Move selected item(s) up" Click="MoveUpButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/MoveUp.png"/>
-                            </Button>
-                            <Button x:Name="MoveDownButton" ToolTipService.ToolTip="Move selected item(s) down" Click="MoveDownButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/MoveDown.png"/>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="UndoButton" ToolTipService.ToolTip="Undo previously recorded action" Click="UndoButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Undo.png"/>
-                            </Button>
-                            <Button x:Name="RedoButton" ToolTipService.ToolTip="Redo previously undone action" Click="RedoButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Redo.png"/>
-                            </Button>
-                        </StackPanel>
-                    </StackPanel>
                     </Border>
                     <Border Style="{StaticResource RibbonPanelStyle}">
-                    <StackPanel>
-                        <ContentControl Content="Timeline" Style="{StaticResource RibbonHeaderStyle}"/>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <ComboBox x:Name="ScalesComboBox" ToolTipService.ToolTip="Select scales" Width="100" SelectionChanged="ScaleTypeComboBox_SelectionChanged" Style="{StaticResource RibbonComboBoxStyle}">
-                                <ComboBoxItem Content="Weeks/days" Tag="WeeksScales"/>
-                                <ComboBoxItem Content="Months/weeks" Tag="MonthsScales"/>
-                                <ComboBoxItem Content="Years/months" Tag="YearsScales"/>
-                            </ComboBox>
-                            <ToggleButton x:Name="ZoomCheckBox" ToolTipService.ToolTip="Zoom 200%" Checked="ZoomCheckBox_Checked" Unchecked="ZoomCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <Image Source="Images/ZoomIn.png"/>
-                            </ToggleButton>
+                        <StackPanel>
+                            <ContentControl Content="Timeline" Style="{StaticResource RibbonHeaderStyle}"/>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <ComboBox x:Name="ScalesComboBox" ToolTipService.ToolTip="Select scales" Width="100" SelectionChanged="ScaleTypeComboBox_SelectionChanged" Style="{StaticResource RibbonComboBoxStyle}">
+                                    <ComboBoxItem Content="Weeks/days" Tag="WeeksScales"/>
+                                    <ComboBoxItem Content="Months/weeks" Tag="MonthsScales"/>
+                                    <ComboBoxItem Content="Years/months" Tag="YearsScales"/>
+                                </ComboBox>
+                                <ToggleButton x:Name="ZoomCheckBox" ToolTipService.ToolTip="Zoom 200%" Checked="ZoomCheckBox_Checked" Unchecked="ZoomCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <Image Source="Images/ZoomIn.png"/>
+                                </ToggleButton>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <ToggleButton x:Name="ShowWeekendsCheckBox" ToolTipService.ToolTip="Show weekends" Checked="ShowWeekendsCheckBox_Checked" Unchecked="ShowWeekendsCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <Image Source="Images/ShowWeekends.png"/>
+                                </ToggleButton>
+                                <ToggleButton x:Name="WorkOnWeekendsCheckBox" ToolTipService.ToolTip="Weekends are working time" Checked="WorkOnWeekendsCheckBox_Checked" Unchecked="WorkOnWeekendsCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <Image Source="Images/WorkOnWeekends.png"/>
+                                </ToggleButton>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="DecreaseTimelinePageButton" ToolTipService.ToolTip="Move towards past" Click="DecreaseTimelinePageButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/DecreaseTimelinePage.png"/>
+                                </Button>
+                                <Button x:Name="IncreaseTimelinePageButton" ToolTipService.ToolTip="Move towards future" Click="IncreaseTimelinePageButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/IncreaseTimelinePage.png"/>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <ToggleButton x:Name="FitToTimelinePageCheckBox" ToolTipService.ToolTip="Fit to timeline page" Checked="FitToTimelinePageCheckBox_Checked" Unchecked="FitToTimelinePageCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <Image Source="Images/FitToTimelinePage.png"/>
+                                </ToggleButton>
+                            </StackPanel>
                         </StackPanel>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <ToggleButton x:Name="ShowWeekendsCheckBox" ToolTipService.ToolTip="Show weekends" Checked="ShowWeekendsCheckBox_Checked" Unchecked="ShowWeekendsCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <Image Source="Images/ShowWeekends.png"/>
-                            </ToggleButton>
-                            <ToggleButton x:Name="WorkOnWeekendsCheckBox" ToolTipService.ToolTip="Weekends are working time" Checked="WorkOnWeekendsCheckBox_Checked" Unchecked="WorkOnWeekendsCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <Image Source="Images/WorkOnWeekends.png"/>
-                            </ToggleButton>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="DecreaseTimelinePageButton" ToolTipService.ToolTip="Move towards past" Click="DecreaseTimelinePageButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/DecreaseTimelinePage.png"/>
-                            </Button>
-                            <Button x:Name="IncreaseTimelinePageButton" ToolTipService.ToolTip="Move towards future" Click="IncreaseTimelinePageButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/IncreaseTimelinePage.png"/>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <ToggleButton x:Name="FitToTimelinePageCheckBox" ToolTipService.ToolTip="Fit to timeline page" Checked="FitToTimelinePageCheckBox_Checked" Unchecked="FitToTimelinePageCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <Image Source="Images/FitToTimelinePage.png"/>
-                            </ToggleButton>
-                        </StackPanel>
-                    </StackPanel>
                     </Border>
                     <Border Style="{StaticResource RibbonPanelStyle}">
-                    <StackPanel>
-                        <ContentControl Content="Project tools" Style="{StaticResource RibbonHeaderStyle}"/>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <ToggleButton x:Name="BaselineCheckBox" ToolTipService.ToolTip="Presents estimation task bars in the chart for items that have estimated start and finish values available." Checked="BaselineCheckBox_Checked" Unchecked="BaselineCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/Baseline.png"/>
-                                    <TextBlock Text="Display baseline" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </ToggleButton>
-                            <ToggleButton x:Name="CriticalPathCheckBox" ToolTipService.ToolTip="Temporarily highlights critical task items in the chart using red." Checked="CriticalPathCheckBox_Checked" Unchecked="CriticalPathCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/CriticalPath.png"/>
-                                    <TextBlock Text="Highlight critical path" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </ToggleButton>
-                            <Button x:Name="SplitRemainingWorkButton" ToolTipService.ToolTip="Split work upon completion point in order to be able to reschedule remaining work separately." Click="SplitRemainingWorkButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/SplitRemainingWork.png"/>
-                            </Button>
+                        <StackPanel>
+                            <ContentControl Content="Project tools" Style="{StaticResource RibbonHeaderStyle}"/>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <ToggleButton x:Name="BaselineCheckBox" ToolTipService.ToolTip="Presents estimation task bars in the chart for items that have estimated start and finish values available." Checked="BaselineCheckBox_Checked" Unchecked="BaselineCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/Baseline.png"/>
+                                        <TextBlock Text="Display baseline" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </ToggleButton>
+                                <ToggleButton x:Name="CriticalPathCheckBox" ToolTipService.ToolTip="Temporarily highlights critical task items in the chart using red." Checked="CriticalPathCheckBox_Checked" Unchecked="CriticalPathCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/CriticalPath.png"/>
+                                        <TextBlock Text="Highlight critical path" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </ToggleButton>
+                                <Button x:Name="SplitRemainingWorkButton" ToolTipService.ToolTip="Split work upon completion point in order to be able to reschedule remaining work separately." Click="SplitRemainingWorkButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/SplitRemainingWork.png"/>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <ToggleButton x:Name="EnableDependencyConstraintsCheckBox" ToolTipService.ToolTip="Enables dependency constraints so that when predecessor items are rescheduled their dependent items are also rescheduled accordingly." Checked="EnableDependencyConstraintsCheckBox_Checked" Unchecked="EnableDependencyConstraintsCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/DependencyConstraints.png"/>
+                                        <TextBlock Text="Use automatic scheduling" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </ToggleButton>
+                                <Button x:Name="LevelResourcesButton" ToolTipService.ToolTip="Updates item scheduling values based on the availability of the assigned resources." Click="LevelResourcesButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/LevelResources.png"/>
+                                        <TextBlock Text="Level resources" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
                         </StackPanel>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <ToggleButton x:Name="EnableDependencyConstraintsCheckBox" ToolTipService.ToolTip="Enables dependency constraints so that when predecessor items are rescheduled their dependent items are also rescheduled accordingly." Checked="EnableDependencyConstraintsCheckBox_Checked" Unchecked="EnableDependencyConstraintsCheckBox_Unchecked" Style="{StaticResource RibbonToggleButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/DependencyConstraints.png"/>
-                                    <TextBlock Text="Use automatic scheduling" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </ToggleButton>
-                            <Button x:Name="LevelResourcesButton" ToolTipService.ToolTip="Updates item scheduling values based on the availability of the assigned resources." Click="LevelResourcesButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/LevelResources.png"/>
-                                    <TextBlock Text="Level resources" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </StackPanel>
                     </Border>
                     <Border Style="{StaticResource RibbonPanelStyle}">
-                    <StackPanel>
-                        <ContentControl Content="Other views" Style="{StaticResource RibbonHeaderStyle}"/>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <Button x:Name="ScheduleChartButton" ToolTipService.ToolTip="Displays and allows updating task assignments for the available project resources in the Gantt Chart." Click="ScheduleChartButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/ScheduleChart.png"/>
-                                    <TextBlock Text="Schedule chart" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </Button>
-                            <Button x:Name="LoadChartButton" ToolTipService.ToolTip="Displays an allocation load chart for a selected resource from the Gantt Chart." Click="LoadChartButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/LoadChart.png"/>
-                                    <TextBlock Text="Load chart" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="EditResourcesButton" ToolTipService.ToolTip="Edit resources" Click="EditResourcesButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Resources.png"/>
-                            </Button>
+                        <StackPanel>
+                            <ContentControl Content="Other views" Style="{StaticResource RibbonHeaderStyle}"/>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <Button x:Name="ScheduleChartButton" ToolTipService.ToolTip="Displays and allows updating task assignments for the available project resources in the Gantt Chart." Click="ScheduleChartButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/ScheduleChart.png"/>
+                                        <TextBlock Text="Schedule chart" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="LoadChartButton" ToolTipService.ToolTip="Displays an allocation load chart for a selected resource from the Gantt Chart." Click="LoadChartButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/LoadChart.png"/>
+                                        <TextBlock Text="Load chart" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="EditResourcesButton" ToolTipService.ToolTip="Edit resources" Click="EditResourcesButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Resources.png"/>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <Button x:Name="PertChartButton" ToolTipService.ToolTip="Displays an event-based PERT chart for the tasks defined in the Gantt Chart." Click="PertChartButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/PertChart.png"/>
+                                        <TextBlock Text="PERT chart" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NetworkDiagramButton" ToolTipService.ToolTip="Displays a network diagram for the tasks defined in the Gantt Chart." Click="NetworkDiagramButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="Images/NetworkDiagram.png"/>
+                                        <TextBlock Text="Network diagram" Style="{StaticResource RibbonCommandTextStyle}"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="ProjectStatisticsButton" ToolTipService.ToolTip="Displays statistics for the project defined in the Gantt Chart." Click="ProjectStatisticsButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/ProjectStatistics.png"/>
+                                </Button>
+                            </StackPanel>
                         </StackPanel>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <Button x:Name="PertChartButton" ToolTipService.ToolTip="Displays an event-based PERT chart for the tasks defined in the Gantt Chart." Click="PertChartButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/PertChart.png"/>
-                                    <TextBlock Text="PERT chart" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </Button>
-                            <Button x:Name="NetworkDiagramButton" ToolTipService.ToolTip="Displays a network diagram for the tasks defined in the Gantt Chart." Click="NetworkDiagramButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <StackPanel Orientation="Horizontal">
-                                    <Image Source="Images/NetworkDiagram.png"/>
-                                    <TextBlock Text="Network diagram" Style="{StaticResource RibbonCommandTextStyle}"/>
-                                </StackPanel>
-                            </Button>
-                            <Button x:Name="ProjectStatisticsButton" ToolTipService.ToolTip="Displays statistics for the project defined in the Gantt Chart." Click="ProjectStatisticsButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/ProjectStatistics.png"/>
-                            </Button>
-                        </StackPanel>
-                    </StackPanel>
                     </Border>
                     <Border Style="{StaticResource RibbonPanelStyle}">
-                    <StackPanel>
-                        <ContentControl Content="Files and printing" Style="{StaticResource RibbonHeaderStyle}"/>
-                        <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
-                            <Button x:Name="LoadProjectXmlButton" ToolTipService.ToolTip="Load existing Project XML file" Click="LoadProjectXmlButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/LoadProjectXml.png"/>
-                            </Button>
-                            <Button x:Name="SaveProjectXmlButton" ToolTipService.ToolTip="Save as Project XML file" Click="SaveProjectXmlButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/SaveProjectXml.png"/>
-                            </Button>
-                            <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
-                            <Button x:Name="ExportImageButton" ToolTipService.ToolTip="Export image" Click="ExportImageButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/ExportImage.png"/>
-                            </Button>
-                            <Button x:Name="PrintButton" ToolTipService.ToolTip="Print" Click="PrintButton_Click" Style="{StaticResource RibbonButtonStyle}">
-                                <Image Source="Images/Print.png"/>
-                            </Button>
+                        <StackPanel>
+                            <ContentControl Content="Files and printing" Style="{StaticResource RibbonHeaderStyle}"/>
+                            <StackPanel Style="{StaticResource RibbonCommandsAreaStyle}">
+                                <Button x:Name="LoadProjectXmlButton" ToolTipService.ToolTip="Load existing Project XML file" Click="LoadProjectXmlButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/LoadProjectXml.png"/>
+                                </Button>
+                                <Button x:Name="SaveProjectXmlButton" ToolTipService.ToolTip="Save as Project XML file" Click="SaveProjectXmlButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/SaveProjectXml.png"/>
+                                </Button>
+                                <Border Style="{StaticResource RibbonCommandSeparatorStyle}"/>
+                                <Button x:Name="ExportImageButton" ToolTipService.ToolTip="Export image" Click="ExportImageButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/ExportImage.png"/>
+                                </Button>
+                                <Button x:Name="PrintButton" ToolTipService.ToolTip="Print" Click="PrintButton_Click" Style="{StaticResource RibbonButtonStyle}">
+                                    <Image Source="Images/Print.png"/>
+                                </Button>
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
@@ -323,11 +323,11 @@
                             <Rectangle Fill="{Binding (pdgcc:GanttChartView.StandardCompletedBarFill)}" Height="{Binding GanttChartView.CompletedBarHeight}" IsHitTestVisible="False" RadiusY="{Binding GanttChartView.StandardCompletedBarCornerRadius}" RadiusX="{Binding GanttChartView.StandardCompletedBarCornerRadius}" Stroke="{Binding (pdgcc:GanttChartView.StandardCompletedBarStroke)}" StrokeThickness="{Binding GanttChartView.StandardCompletedBarStrokeThickness}" VerticalAlignment="Center" Width="{Binding ComputedCompletedBarWidth}" Opacity="0.78"/>
                             <pdgcc:DragTaskThumb Height="{Binding GanttChartView.BarHeight}" Width="8" Role="UpdateCompletedFinish" Visibility="{Binding GanttChartView.ThumbVisibility}" IsEnabled="{Binding GanttChartView.IsTaskCompletionThumbEnabled}" IsHitTestVisible="{Binding IsBarThumbHitTestVisible}">
                                 <ToolTipService.ToolTip>
-                                <!--<pdgcc:DragTaskThumb.ToolTip>-->
+                                    <!--<pdgcc:DragTaskThumb.ToolTip>-->
                                     <ToolTip Content="{Binding Completion, Converter={StaticResource NumberStringConverter}, ConverterParameter=0.##%}"/>
                                     <!--<Binding Path="Completion" Converter="{StaticResource NumberStringConverter}" ConverterParameter="0.##%"/>-->
-                                <!--</pdgcc:DragTaskThumb.ToolTip>-->
-                                 </ToolTipService.ToolTip>
+                                    <!--</pdgcc:DragTaskThumb.ToolTip>-->
+                                </ToolTipService.ToolTip>
                             </pdgcc:DragTaskThumb>
                         </StackPanel>
                         <Grid Margin="6,0" IsHitTestVisible="False">
@@ -681,12 +681,3 @@
         </pdgcc:GanttChartDataGrid>
     </DockPanel>
 </Window>
-
-
-
-
-
-
-
-
-
