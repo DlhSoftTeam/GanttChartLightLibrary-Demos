@@ -381,55 +381,6 @@
                         <local:CustomGanttChartItem Content="Automation testing functions"/>
                     </local:CustomScheduleChartItem.GanttChartItems>
                 </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Project managers" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/People.png"/>
-                <local:CustomScheduleChartItem Content="Steven Bright" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Steven.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Arhitecture"/>
-                        <local:CustomGanttChartItem Content="Requirements"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Jane Gershwin" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Jane.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Design"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Developers" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/People.png"/>
-                <local:CustomScheduleChartItem Content="Victor Duncan" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Victor.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Chart"/>
-                        <local:CustomGanttChartItem Content="Bars"/>
-                        <local:CustomGanttChartItem Content="Summary bars"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Johanna Mcamis" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Johanna.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Date-times"/>
-                        <local:CustomGanttChartItem Content="Headers"/>
-                        <local:CustomGanttChartItem Content="Intervals"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Diane McField" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Diane.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Diagram functions"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Albert Makhow" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Albert.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Schedules"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Tyson Lamberson" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Tyson.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Scales"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
-                <local:CustomScheduleChartItem Content="Testers" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/People.png"/>
-                <local:CustomScheduleChartItem Content="Denis Kaelin" Indentation="1" Image="/Demos.WPF.CSharp.ScheduleChartDataGrid.ResourceMovingAndHierarchy;component/Images/Denis.png">
-                    <local:CustomScheduleChartItem.GanttChartItems>
-                        <local:CustomGanttChartItem Content="Quality assurance"/>
-                        <local:CustomGanttChartItem Content="Automation testing functions"/>
-                    </local:CustomScheduleChartItem.GanttChartItems>
-                </local:CustomScheduleChartItem>
             </pdgcc:ScheduleChartDataGrid.Items>
         </pdgcc:ScheduleChartDataGrid>
     </DockPanel>
