@@ -1,0 +1,29 @@
+﻿<Window x:Class="PrintDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:local="clr-namespace:Demos.WPF.VisualBasic.ScheduleChartDataGrid.CamperReservations"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Printing Options" Width="560" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" FontFamily="Segoe UI" FontSize="13" Foreground="#53647A" Background="#F4F7FB">
+    <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="AppResources.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock Text="Printing options" FontSize="22" FontWeight="SemiBold"/>
+        <TextBlock Text="Choose the timeline to print." Foreground="#607188" Margin="0,4,0,16"/>
+        <Border Background="White" BorderBrush="#E0E7F0" BorderThickness="1" CornerRadius="8" Padding="16"><StackPanel>
+        <TextBlock Text="TIMELINE" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="Start date and time:"/>
+        <Grid Margin="0,4,0,10"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+            <local:DatePicker x:Name="StartDatePicker"/><ComboBox x:Name="StartTimeComboBox" Style="{StaticResource TimeComboBoxStyle}" Grid.Column="1" Margin="8,0,0,0"><ComboBoxItem Content="00:00"/><ComboBoxItem Content="12:00"/></ComboBox>
+        </Grid>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="End date and time (exclusive):"/>
+        <Grid Margin="0,4,0,10"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+            <local:DatePicker x:Name="FinishDatePicker"/><ComboBox x:Name="FinishTimeComboBox" Style="{StaticResource TimeComboBoxStyle}" Grid.Column="1" Margin="8,0,0,0"><ComboBoxItem Content="00:00"/><ComboBoxItem Content="12:00"/></ComboBox>
+        </Grid>
+        <TextBlock Text="Defaults to the occupied interval. Only campers with appointments in the selected interval are printed. The grid and chart are fitted together on one page." TextWrapping="Wrap" Margin="0,12,0,8"/>
+        <TextBlock x:Name="ValidationText" Foreground="#B42318" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        </StackPanel></Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="PrintButton" Style="{StaticResource PrimaryButton}" Content="Print" Padding="18,6" Margin="0,0,8,0" IsDefault="True" Click="PrintButton_Click"/>
+            <Button x:Name="CancelButton" Content="Cancel" Padding="18,6" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

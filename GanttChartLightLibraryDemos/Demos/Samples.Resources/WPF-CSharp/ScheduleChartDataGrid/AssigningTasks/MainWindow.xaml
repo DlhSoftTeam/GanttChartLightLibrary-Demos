@@ -18,7 +18,7 @@
     </Window.Resources>
     <DockPanel>
         <pdgcc:ScheduleChartDataGrid x:Name="ScheduleChartDataGrid" DataGridWidth="0.14*" ChartWidth="0.9*"
-                                     UseMultipleLinesPerRow="True" AlternatingItemBackground="#f9f9f9"
+                                     UseMultipleLinesPerRow="True"
                                      PreviewMouseLeftButtonUp="ScheduleChartDataGrid_PreviewMouseLeftButtonUp">
             <pdgcc:ScheduleChartDataGrid.StandardTaskTemplate>
                 <DataTemplate>

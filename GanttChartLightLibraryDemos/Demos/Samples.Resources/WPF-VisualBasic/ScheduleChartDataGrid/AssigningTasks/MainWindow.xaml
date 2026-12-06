@@ -12,6 +12,6 @@
     </Window.Resources>
     <DockPanel>
         <pdgcc:ScheduleChartDataGrid x:Name="ScheduleChartDataGrid" DataGridWidth="0.1*" ChartWidth="0.9*"
-                                     UseMultipleLinesPerRow="True" IsAlternatingItemBackgroundInverted="True"/>
+                                     UseMultipleLinesPerRow="True"/>
     </DockPanel>
 </Window>

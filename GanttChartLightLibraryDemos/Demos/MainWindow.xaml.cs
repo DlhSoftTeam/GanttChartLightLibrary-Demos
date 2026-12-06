@@ -40,6 +40,9 @@ namespace Demos
 
         private void LoadTabControl()
         {
+            var previouslySelectedTabItem = TabControl.SelectedItem as TabItem;
+            var previouslySelectedComponent = previouslySelectedTabItem?.Tag as string;
+            var previouslySelectedFeature = ((previouslySelectedTabItem?.Content as ListBox)?.SelectedItem as ListBoxItem)?.Tag as string;
             TabControl.Items.Clear();
             var selectedTechnologyItem = TechnologyComboBox?.SelectedItem as ComboBoxItem;
             if (selectedTechnologyItem == null)
@@ -139,6 +142,8 @@ namespace Demos
                                         new SampleInfo { Tag = "BarTemplating", Title = "Bar templates", Description = "Shows how you can define XAML templates for task bars displayed in the chart view" },
                                         new SampleInfo { Tag = "CustomSchedule", Title = "Custom schedule and scales", Description = "Shows how you can define working and nonworking times for scheduling task items and custom scales and headers for the chart view" },
                                         new SampleInfo { Tag = "Hierarchy", Title = "Hierarchy", Description = "Shows how you can hierarchically display resource groups in the grid" },
+                                        new SampleInfo { Tag = "CamperReservations", Title = "Camper reservations", Description = "Manage campers and appointments with half-day scheduling, color editing, conflict validation, and print support" },
+                                        new SampleInfo { Tag = "ResourceMovingAndHierarchy", Title = "Moving resources and hierarchy", Description = "Shows how you can reorder hierarchical resources by dragging resource groups and child resources" },
                                         new SampleInfo { Tag = "MultipleLinesPerRow", Title = "Multiple lines per row", Description = "Shows how you can configure the component to display chart task bars using multiple lines per resource row automatically enlarging individual grid row height values" },
                                         new SampleInfo { Tag = "MouseEventHandling", Title = "Mouse event handling", Description = "Shows how you can determine the item and other elements bound to the cursor position for handling mouse events" },
                                         new SampleInfo { Tag = "StatusDisplaying", Title = "Status displaying (resource timeline)", Description = "Shows how you can easily display multiple resources and their status at different times using chart bars of different colors" },
@@ -204,7 +209,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "GanttChartDataGrid",
-                                    Header = "GanttChartDataGrid",
+                                    Header = "GanttChart\nDataGrid",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" },
@@ -261,6 +266,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "GanttChartView",
+                                    Header = "GanttChart\nView",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" }
@@ -269,6 +275,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "ScheduleChartDataGrid",
+                                    Header = "ScheduleChart\nDataGrid",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" },
@@ -280,6 +287,8 @@ namespace Demos
                                         new SampleInfo { Tag = "BarTemplating", Title = "Bar templates", Description = "Shows how you can define XAML templates for task bars displayed in the chart view" },
                                         new SampleInfo { Tag = "CustomSchedule", Title = "Custom schedule and scales", Description = "Shows how you can define working and nonworking times for scheduling task items and custom scales and headers for the chart view" },
                                         new SampleInfo { Tag = "Hierarchy", Title = "Hierarchy", Description = "Shows how you can hierarchically display resource groups in the grid" },
+                                        new SampleInfo { Tag = "CamperReservations", Title = "Camper reservations", Description = "Manage campers and appointments with half-day scheduling, color editing, conflict validation, and print support" },
+                                        new SampleInfo { Tag = "ResourceMovingAndHierarchy", Title = "Moving resources and hierarchy", Description = "Shows how you can reorder hierarchical resources by dragging resource groups and child resources" },
                                         new SampleInfo { Tag = "MultipleLinesPerRow", Title = "Multiple lines per row", Description = "Shows how you can configure the component to display chart task bars using multiple lines per resource row automatically enlarging individual grid row height values" },
                                         new SampleInfo { Tag = "MouseEventHandling", Title = "Mouse event handling", Description = "Shows how you can determine the item and other elements bound to the cursor position for handling mouse events" },
                                         new SampleInfo { Tag = "StatusDisplaying", Title = "Status displaying (resource timeline)", Description = "Shows how you can easily display multiple resources and their status at different times using chart bars of different colors" },
@@ -289,6 +298,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "ScheduleChartView",
+                                    Header = "ScheduleChart\nView",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" }
@@ -297,6 +307,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "LoadChartDataGrid",
+                                    Header = "LoadChart\nDataGrid",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" },
@@ -308,6 +319,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "LoadChartView",
+                                    Header = "LoadChart\nView",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" },
@@ -317,6 +329,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "PertChartView",
+                                    Header = "PertChart\nView",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" },
@@ -326,6 +339,7 @@ namespace Demos
                                 new ComponentInfo
                                 {
                                     Name = "NetworkDiagramView",
+                                    Header = "NetworkDiagram\nView",
                                     Features = new[]
                                     {
                                         new SampleInfo { Tag = "MainFeatures", Title = "Main features", Description = "Shows the main features of the component" },
@@ -371,6 +385,8 @@ namespace Demos
             if (components == null)
                 return;
             bool isFirst = true;
+            TabItem matchedComponentItem = null;
+            ListBoxItem matchedFeatureItem = null;
             foreach (var component in components.Where(c => c.Features != null))
             {
                 var componentItem = new TabItem { Header = String.IsNullOrEmpty(component.Header) ? component.Name : component.Header, Tag = component.Name, IsSelected = isFirst };
@@ -379,12 +395,23 @@ namespace Demos
                 listBox.Tag = component.Name;
                 foreach (var feature in component.Features)
                 {
-                    listBox.Items.Add(new ListBoxItem { Content = feature.Title, Tag = feature.Tag, ToolTip = feature.Description, IsSelected = isFirst, Opacity = feature.IsLink ? 0.65 : 1 });
+                    var featureItem = new ListBoxItem { Content = feature.Title, Tag = feature.Tag, ToolTip = feature.Description, IsSelected = isFirst, Opacity = feature.IsLink ? 0.65 : 1 };
+                    listBox.Items.Add(featureItem);
+                    if (component.Name == previouslySelectedComponent && feature.Tag == previouslySelectedFeature)
+                    {
+                        matchedComponentItem = componentItem;
+                        matchedFeatureItem = featureItem;
+                    }
                     isFirst = false;
                 }
                 componentItem.Content = listBox;
                 listBox.SelectionChanged += ListBox_SelectionChanged;
                 TabControl.Items.Add(componentItem);
+            }
+            if (matchedComponentItem != null && matchedFeatureItem != null)
+            {
+                matchedComponentItem.IsSelected = true;
+                matchedFeatureItem.IsSelected = true;
             }
         }
 
@@ -463,6 +490,8 @@ namespace Demos
                                 "EditItemDialog.xaml",
                                 "EditItemDialog.xaml" + (!isVisualBasic ? ".cs" : ".vb")
                             };
+                            if (!isSilverlight)
+                                fileItems = fileItems.Concat(new[] { "DateTimePicker.xaml", "DateTimePicker.xaml" + (!isVisualBasic ? ".cs" : ".vb") }).ToArray();
                             break;
                         case "DataBinding":
                             fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb"), "CustomTaskItem" + (!isVisualBasic ? ".cs" : ".vb") };
@@ -498,9 +527,14 @@ namespace Demos
                 case "ScheduleChartDataGrid":
                     switch (feature)
                     {
+                        case "CamperReservations":
+                            fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb") };
+                            break;
+                        case "ResourceMovingAndHierarchy":
+                            fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb"), "CustomGanttChartItem" + (!isVisualBasic ? ".cs" : ".vb"), "CustomScheduleChartItem" + (!isVisualBasic ? ".cs" : ".vb") };
+                            break;
                         case "MainFeatures":
-                            if (!isVisualBasic)
-                                fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb"), "CustomGanttChartItem.cs" };
+                            fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb"), "CustomGanttChartItem" + (!isVisualBasic ? ".cs" : ".vb") };
                             break;
                         case "BarTemplating":
                             fileItems = new[] { "MainWindow.xaml", "MainWindow.xaml" + (!isVisualBasic ? ".cs" : ".vb"), "CustomGanttChartItem" + (!isVisualBasic ? ".cs" : ".vb"), "Interruption" + (!isVisualBasic ? ".cs" : ".vb"), "Marker" + (!isVisualBasic ? ".cs" : ".vb") };

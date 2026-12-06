@@ -16,7 +16,6 @@
             <SolidColorBrush x:Key="StandardCompletedBarStroke" Color="#6b8fb0"/>
             <SolidColorBrush x:Key="MilestoneBarFill" Color="Green"/>
             <SolidColorBrush x:Key="VerticalGridLinesBrush" Color="LightGray"/>
-            <SolidColorBrush x:Key="AlternatingItemBackground" Color="#cccccc"/>
         </ResourceDictionary>
     </Window.Resources>
     <DockPanel>
@@ -29,7 +28,7 @@
                                   BarHeight="16" CompletedBarHeight="16" 
                                   DependencyLineStroke="{StaticResource StandardBarStroke}"
                                   GridLinesVisibility="Vertical" VerticalGridLinesBrush="{StaticResource VerticalGridLinesBrush}"
-                                  AlternatingItemBackground="{StaticResource AlternatingItemBackground}">
+                                  >
             <pdgcc:GanttChartDataGrid.Items>
                 <!-- Some item properties are set in code behind. -->
                 <pdgcc:GanttChartItem Content="Task 1"/>
